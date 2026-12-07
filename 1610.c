@@ -1,26 +1,39 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Pedro Martineli
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1610
+Data        : 17/11/2026
+Objetivo    : Detectar ciclos de dependências com busca em profundidade
+Dificuldade : -
+-------------------------------------------------------------------------- */
+
 #include <stdio.h>
-#include <stdlib.h>
 
 #define MAXN 10001
+#define MAXM 30000
 
-unsigned char **matrix;
+typedef struct Edge
+{
+    int to, next;
+} Edge;
+
+Edge edges[MAXM];
+int adj[MAXN];
 int state[MAXN];
-int n;
 
 int cycle(int current)
 {
     state[current] = 1;
 
-    for (int i = 1; i <= n; i++)
+    for (int i = adj[current]; i != -1; i = edges[i].next)
     {
-        if (matrix[current][i])
-        {
-            if (state[i] == 1)
-                return 1;
+        int next = edges[i].to;
+        if (state[next] == 1)
+            return 1;
 
-            if (state[i] == 0 && cycle(i))
-                return 1;
-        }
+        if (state[next] == 0 && cycle(next))
+            return 1;
     }
 
     state[current] = 2;
@@ -34,20 +47,23 @@ int main()
 
     while (t--)
     {
-        int m, a, b;
+        int n, m;
         int hasCycle = 0;
         scanf("%d %d", &n, &m);
 
-        matrix = malloc((n + 1) * sizeof(unsigned char *));
         for (int i = 1; i <= n; i++)
         {
-            matrix[i] = calloc(n + 1, sizeof(unsigned char));
+            adj[i] = -1;
             state[i] = 0;
         }
 
-        for (int i = 0; i < m; i++) {
+        for (int i = 0; i < m; i++)
+        {
+            int a, b;
             scanf("%d %d", &a, &b);
-            matrix[a][b] = 1;
+            edges[i].to = b;
+            edges[i].next = adj[a];
+            adj[a] = i;
         }
 
         for (int i = 1; i <= n && !hasCycle; i++)
@@ -57,9 +73,6 @@ int main()
         }
 
         printf("%s\n", hasCycle ? "SIM" : "NAO");
-
-        for (int i = 1; i <= n; i++) free(matrix[i]);
-        free(matrix);
     }
 
     return 0;

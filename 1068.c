@@ -10,7 +10,6 @@ Dificuldade : -
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 typedef struct NODE_STRUCT
 {
@@ -18,7 +17,7 @@ typedef struct NODE_STRUCT
     char value;
 } Node;
 
-#define BUFFER 1002
+#define BUFFER 1003
 
 Node *head = NULL;
 int size = 0;
@@ -47,14 +46,6 @@ char stack_pop()
     return x;
 }
 
-char stack_front()
-{
-    if (size == 0)
-        return -1;
-
-    return head->value;
-}
-
 void stack_clear()
 {
     while (size > 0) stack_pop();
@@ -65,39 +56,24 @@ int main()
     char buffer[BUFFER];
     while (fgets(buffer, sizeof(buffer), stdin) != NULL)
     {
-        stack_clear();
-        if (strcmp(buffer, "\n") == 0)
-            break;
-
         int valid = 1;
         for (int i = 0; buffer[i] != '\0'; ++i)
         {
             int c = buffer[i];
-            if (c != '(' && c != ')')
-                continue;
-
             if (c == '(')
                 stack_push('(');
-            else
+            else if (c == ')')
             {
-                int front = stack_front();
-                if (front == -1 || front != '(')
+                if (size == 0)
                 {
-                    printf("incorrect\n");
                     valid = 0;
                     break;
                 }
-                else
-                {
-                    stack_pop();
-                }
+                stack_pop();
             }
         }
-        if (size != 0)
-        {
-            printf("incorrect\n");
-        }
-        else if (valid)
-            printf("correct\n");
+
+        puts(valid && size == 0 ? "correct" : "incorrect");
+        stack_clear();
     }
 }

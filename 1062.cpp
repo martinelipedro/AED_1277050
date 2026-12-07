@@ -26,7 +26,7 @@ int main()
             if (B[0] == 0)
                 break;
             for (int i = 1; i < n; i++) cin >> B[i];
-
+            
             stack<int> station;
             int next = 1;
             bool possible = true;

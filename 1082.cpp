@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Pedro Martineli
+Linguagem   : C++
+Problema    : https://judge.beecrowd.com/pt/problems/view/1082
+Data        : 17/11/2026
+Objetivo    : Encontrar os componentes conexos com busca em profundidade
+Dificuldade : -
+-------------------------------------------------------------------------- */
+
 #include <bits/stdc++.h>
 
 using namespace std;
@@ -67,4 +77,3 @@ int main()
         cout << total << " connected components\n\n";
     }
 }
-asd

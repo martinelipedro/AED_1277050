@@ -86,8 +86,7 @@ void printPostfix(char *expr)
         {
             while (head != NULL && top() != '(')
             {
-                int priority = prec(top());
-                if (priority < prec(c) || (c == '^' && priority == prec(c)))
+                if (prec(top()) < prec(c))
                     break;
 
                 putchar(pop());

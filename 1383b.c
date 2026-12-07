@@ -13,21 +13,30 @@ Dificuldade : -
 
 int main()
 {
-    int n, x;
+    int n;
     scanf("%d", &n);
+
+    int (*board)[9] = malloc(9 * sizeof(*board));
+    if (board == NULL)
+        return 1;
 
     for (int s = 1; s <= n; ++s)
     {
         int valid = 1;
-        int *rows = (int *)calloc(9, sizeof(int));
-        int *cols = (int *)calloc(9, sizeof(int));
-        int *blocks = (int *)calloc(9, sizeof(int));
+        int rows[9] = {0};
+        int cols[9] = {0};
+        int blocks[9] = {0};
+
+        for (int i = 0; i < 9; ++i)
+        {
+            for (int j = 0; j < 9; ++j) scanf("%d", &board[i][j]);
+        }
 
         for (int i = 0; i < 9; ++i)
         {
             for (int j = 0; j < 9; ++j)
             {
-                scanf("%d", &x);
+                int x = board[i][j];
 
                 if (x < 1 || x > 9)
                 {
@@ -55,9 +64,7 @@ int main()
 
         printf("Instancia %d\n", s);
         printf("%s\n\n", valid ? "SIM" : "NAO");
-
-        free(rows);
-        free(cols);
-        free(blocks);
     }
+
+    free(board);
 }
