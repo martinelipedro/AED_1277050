@@ -11,8 +11,7 @@ Dificuldade : Tranquilo.
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct NODE_STRUCT
-{
+typedef struct NODE_STRUCT {
     int card;
     struct NODE_STRUCT *next;
 } Node;

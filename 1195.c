@@ -4,17 +4,16 @@ Nome        : Pedro Martineli
 Linguagem   : C
 Problema    : https://judge.beecrowd.com/pt/problems/view/1195
 Data        : 30/11/2026
-Objetivo    : Percorrer uma árvore binária de busca nas três ordens
+Objetivo    : percorrer binary search tree nas 3 ordens
 Dificuldade : -
 -------------------------------------------------------------------------- */
 
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node
-{
+typedef struct NODE_STRUCT {
     int value;
-    struct Node *left, *right;
+    struct NODE_STRUCT *left, *right;
 } Node;
 
 Node *insert(Node *root, int value)

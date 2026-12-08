@@ -11,10 +11,9 @@ Dificuldade : -
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node
-{
+typedef struct NODE_STRUCT {
     int value;
-    struct Node *left, *right;
+    struct NODE_STRUCT *left, *right;
 } Node;
 
 Node *insert(Node *root, int value)

@@ -12,10 +12,9 @@ Dificuldade : -
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct Node
-{
+typedef struct NODE_STRUCT {
     char value;
-    struct Node *left, *right;
+    struct NODE_STRUCT *left, *right;
 } Node;
 
 Node *insert(Node *root, char value)

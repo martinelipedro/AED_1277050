@@ -13,8 +13,7 @@ Dificuldade : -
 #define MAXN 10001
 #define MAXM 30000
 
-typedef struct Edge
-{
+typedef struct EDGE_STRUCT {
     int to, next;
 } Edge;
 

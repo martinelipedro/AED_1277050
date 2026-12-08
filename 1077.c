@@ -13,10 +13,9 @@ Dificuldade : -
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct Node
-{
+typedef struct NODE_STRUCT {
     char value;
-    struct Node *next;
+    struct NODE_STRUCT *next;
 } Node;
 
 Node *head = NULL;

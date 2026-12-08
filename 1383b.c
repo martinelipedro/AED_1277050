@@ -4,7 +4,7 @@ Nome        : Pedro Martineli
 Linguagem   : C
 Problema    : https://judge.beecrowd.com/pt/problems/view/1383
 Data        : 11/10/2026
-Objetivo    : Verificar um resultado de sudoku
+Objetivo    : Verificar resultado de sudoku
 Dificuldade : -
 -------------------------------------------------------------------------- */
 

@@ -11,10 +11,9 @@ Dificuldade : -
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node
-{
+typedef struct NODE_STRUCT {
     int value;
-    struct Node *next;
+    struct NODE_STRUCT *next;
 } Node;
 
 int main()

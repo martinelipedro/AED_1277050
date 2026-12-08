@@ -12,58 +12,64 @@ Dificuldade : -
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct Node
-{
+typedef struct NODE_STRUCT {
     int value;
-    struct Node *left, *right;
+    struct NODE_STRUCT *left, *right;
 } Node;
 
-Node **find(Node **root, int value)
+Node *search(Node *root, int value)
 {
-    while (*root != NULL && (*root)->value != value)
+    if (root == NULL || root->value == value)
+        return root;
+    if (value < root->value)
+        return search(root->left, value);
+    return search(root->right, value);
+}
+
+Node *insert(Node *root, int value)
+{
+    if (root == NULL)
     {
-        if (value < (*root)->value)
-            root = &(*root)->left;
-        else
-            root = &(*root)->right;
+        root = malloc(sizeof(Node));
+        if (root == NULL)
+            exit(EXIT_FAILURE);
+        root->value = value;
+        root->left = root->right = NULL;
     }
+    else if (value < root->value)
+        root->left = insert(root->left, value);
+    else if (value > root->value)
+        root->right = insert(root->right, value);
+
     return root;
 }
 
-void insert(Node **root, int value)
+Node *erase(Node *root, int value)
 {
-    Node **place = find(root, value);
-    if (*place != NULL)
-        return;
+    if (root == NULL)
+        return NULL;
 
-    Node *node = malloc(sizeof(Node));
-    if (node == NULL)
-        exit(EXIT_FAILURE);
-
-    node->value = value;
-    node->left = node->right = NULL;
-    *place = node;
-}
-
-void erase(Node **root, int value)
-{
-    Node **place = find(root, value);
-    Node *node = *place;
-    if (node == NULL)
-        return;
-
-    if (node->left != NULL && node->right != NULL)
+    if (value < root->value)
+        root->left = erase(root->left, value);
+    else if (value > root->value)
+        root->right = erase(root->right, value);
+    else
     {
-        Node **previous = &node->left;
-        while ((*previous)->right != NULL) previous = &(*previous)->right;
+        if (root->left == NULL || root->right == NULL)
+        {
+            Node *child = root->left != NULL ? root->left : root->right;
+            free(root);
+            return child;
+        }
 
-        node->value = (*previous)->value;
-        place = previous;
-        node = *place;
+        Node *previous = root->left;
+        while (previous->right != NULL) previous = previous->right;
+
+        root->value = previous->value;
+        root->left = erase(root->left, previous->value);
     }
 
-    *place = node->left != NULL ? node->left : node->right;
-    free(node);
+    return root;
 }
 
 void printvalue(int value, int *first)
@@ -110,17 +116,17 @@ int main()
         if (strcmp(command, "I") == 0)
         {
             scanf("%d", &value);
-            insert(&root, value);
+            root = insert(root, value);
         }
         else if (strcmp(command, "R") == 0)
         {
             scanf("%d", &value);
-            erase(&root, value);
+            root = erase(root, value);
         }
         else if (strcmp(command, "P") == 0)
         {
             scanf("%d", &value);
-            printf("%d %s\n", value, *find(&root, value) ? "existe" : "nao existe");
+            printf("%d %s\n", value, search(root, value) ? "existe" : "nao existe");
         }
         else
         {
